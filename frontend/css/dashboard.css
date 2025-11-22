@@ -1,0 +1,449 @@
+/* ==================== DASHBOARD LAYOUT ==================== */
+.dashboard-page {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  background: var(--off-white);
+}
+
+/* ==================== HEADER ==================== */
+.dashboard-header {
+  grid-area: header;
+  background: var(--white-color);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--primary-color);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  max-width: 100%;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--black-color);
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--off-white);
+  border-radius: var(--radius-lg);
+}
+
+.user-info i {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.user-name {
+  font-weight: 500;
+  color: var(--black-color);
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--white-color);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-xl) 0;
+  position: sticky;
+  top: 73px;
+  height: calc(100vh - 73px);
+  overflow-y: auto;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-xl);
+  color: var(--dark-gray);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  border-left: 4px solid transparent;
+  position: relative;
+}
+
+.nav-item i {
+  font-size: 1.5rem;
+  min-width: 24px;
+}
+
+.nav-item:hover {
+  background: var(--off-white);
+  color: var(--primary-color);
+  border-left-color: var(--accent-color);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(89, 144, 114, 0.1), transparent);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  right: var(--spacing-md);
+  width: 6px;
+  height: 6px;
+  background: var(--primary-color);
+  border-radius: 50%;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+  grid-area: main;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+}
+
+.container-fluid {
+  max-width: 100%;
+}
+
+/* ==================== CONTENT SECTIONS ==================== */
+.content-section {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.content-section.active {
+  display: block;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.section-title i {
+  font-size: 2rem;
+  color: var(--primary-color);
+}
+
+.section-subtitle {
+  color: var(--gray-color);
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* ==================== SEARCH BAR ==================== */
+.search-bar {
+  position: relative;
+  margin-bottom: var(--spacing-lg);
+}
+
+.search-bar i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-color);
+  font-size: 1.25rem;
+}
+
+.search-bar .form-control {
+  padding-left: 3rem;
+  font-size: 1rem;
+}
+
+/* ==================== FILTERS GRID ==================== */
+.filters-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ==================== TABLE RESPONSIVE ==================== */
+.table-responsive {
+  margin-top: var(--spacing-lg);
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.table-responsive:empty::before {
+  content: 'Carregando dados...';
+  display: block;
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--gray-color);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--gray-color);
+}
+
+.empty-state i {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+/* ==================== MODAL LARGE ==================== */
+.modal-large {
+  max-width: 900px;
+}
+
+/* ==================== STATUS BADGES CUSTOM ==================== */
+.status-planejado {
+  background: var(--warning-light);
+  color: #92400e;
+}
+
+.status-confirmado {
+  background: var(--info-light);
+  color: #1e40af;
+}
+
+.status-em_andamento {
+  background: rgba(89, 144, 114, 0.1);
+  color: var(--secondary-color);
+}
+
+.status-concluido {
+  background: var(--success-light);
+  color: #065f46;
+}
+
+.status-cancelado {
+  background: var(--danger-light);
+  color: #991b1b;
+}
+
+/* ==================== ACTION BUTTONS IN TABLE ==================== */
+.btn-icon-only {
+  padding: 0.5rem;
+  min-width: auto;
+  aspect-ratio: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon-only i {
+  font-size: 1.125rem;
+}
+
+/* ==================== LOADING STATES ==================== */
+.skeleton {
+  background: linear-gradient(90deg, var(--light-gray) 25%, var(--off-white) 50%, var(--light-gray) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1200px) {
+  .filters-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-page {
+    grid-template-areas:
+      "header"
+      "main";
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -250px;
+    top: 73px;
+    width: 250px;
+    height: calc(100vh - 73px);
+    z-index: 99;
+    transition: left var(--transition-normal);
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 98;
+    display: none;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+  }
+
+  /* Menu Toggle Button */
+  .menu-toggle {
+    display: block !important;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: var(--spacing-sm);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: var(--spacing-md);
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-content {
+    padding: var(--spacing-md);
+  }
+
+  .dashboard-title {
+    font-size: 1.125rem;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .table-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .table-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-title {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .section-title i {
+    font-size: 1.5rem;
+  }
+
+  .header-right {
+    gap: var(--spacing-sm);
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  .sidebar,
+  .dashboard-header,
+  .section-header button,
+  .btn,
+  .search-bar,
+  .filters-grid {
+    display: none !important;
+  }
+
+  .dashboard-page {
+    grid-template-areas: "main";
+    grid-template-columns: 1fr;
+  }
+
+  .main-content {
+    padding: 0;
+  }
+
+  .table {
+    font-size: 0.875rem;
+  }
+}

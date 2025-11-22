@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema Gerenciador de Eventos - Dashboard">
+    <title>Dashboard - SGE</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href='https://cdn.boxicons.com/3.0.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="dashboard-title">
+                    <span class="text-primary">SGE</span> Sistema Gerenciador de Eventos
+                </h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <i class='bx bx-user-circle'></i>
+                    <span id="userName" class="user-name">Carregando...</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="Auth.logout()">
+                    <i class='bx bx-log-out'></i>
+                    Sair
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="#pessoas" class="nav-item active" data-section="pessoas">
+                <i class='bx bx-group'></i>
+                <span>Pessoas</span>
+            </a>
+            <a href="#eventos" class="nav-item" data-section="eventos">
+                <i class='bx bx-calendar-event'></i>
+                <span>Eventos</span>
+            </a>
+            <a href="#escalas" class="nav-item" data-section="escalas">
+                <i class='bx bx-list-check'></i>
+                <span>Escalas</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid">
+            <!-- Section: Pessoas -->
+            <section id="pessoasSection" class="content-section active">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">
+                            <i class='bx bx-group'></i>
+                            Gerenciar Pessoas
+                        </h2>
+                        <p class="section-subtitle">Cadastre e gerencie as pessoas do sistema</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="Pessoas.openModal()">
+                        <i class='bx bx-plus'></i>
+                        Nova Pessoa
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="search-bar">
+                            <i class='bx bx-search'></i>
+                            <input 
+                                type="text" 
+                                id="buscaPessoa" 
+                                class="form-control" 
+                                placeholder="Buscar por nome, email, telefone, CPF ou PIX..."
+                            >
+                        </div>
+                        
+                        <div id="pessoasTable" class="table-responsive"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Eventos -->
+            <section id="eventosSection" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">
+                            <i class='bx bx-calendar-event'></i>
+                            Gerenciar Eventos
+                        </h2>
+                        <p class="section-subtitle">Crie e organize seus eventos</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="Eventos.openModal()">
+                        <i class='bx bx-plus'></i>
+                        Novo Evento
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="filters-grid">
+                            <div class="search-bar">
+                                <i class='bx bx-search'></i>
+                                <input 
+                                    type="text" 
+                                    id="buscaEvento" 
+                                    class="form-control" 
+                                    placeholder="Buscar evento..."
+                                >
+                            </div>
+                            
+                            <select id="filtroStatus" class="form-control">
+                                <option value="">Todos os Status</option>
+                                <option value="planejado">Planejado</option>
+                                <option value="confirmado">Confirmado</option>
+                                <option value="em_andamento">Em Andamento</option>
+                                <option value="concluido">Concluído</option>
+                                <option value="cancelado">Cancelado</option>
+                            </select>
+                            
+                            <input 
+                                type="date" 
+                                id="filtroDataInicio" 
+                                class="form-control"
+                                placeholder="Data inicial"
+                            >
+                        </div>
+                        
+                        <div id="eventosTable" class="table-responsive"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Escalas -->
+            <section id="escalasSection" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">
+                            <i class='bx bx-list-check'></i>
+                            Gerenciar Escalas
+                        </h2>
+                        <p class="section-subtitle">Organize as escalas de cada evento</p>
+                    </div>
+                    <button class="btn btn-success" onclick="Escalas.openModal()" id="btnNovaEscala" disabled>
+                        <i class='bx bx-plus'></i>
+                        Adicionar Pessoa
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="form-label">Selecione um Evento</label>
+                            <select id="eventoSelect" class="form-control">
+                                <option value="">Selecione um evento...</option>
+                            </select>
+                        </div>
+                        
+                        <div id="escalasTable" class="table-responsive"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal: Pessoa -->
+    <div id="pessoaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="pessoaModalTitle">Nova Pessoa</h2>
+                <button class="close-modal" onclick="Pessoas.closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="pessoaForm">
+                    <input type="hidden" id="pessoaId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pessoaNome" class="form-label required">Nome Completo</label>
+                            <input type="text" id="pessoaNome" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pessoaEmail" class="form-label">Email</label>
+                            <input type="email" id="pessoaEmail" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pessoaTelefone" class="form-label">Telefone</label>
+                            <input type="text" id="pessoaTelefone" class="form-control" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pessoaCpf" class="form-label">CPF</label>
+                            <input type="text" id="pessoaCpf" class="form-control" placeholder="000.000.000-00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pessoaPix" class="form-label">Chave PIX</label>
+                            <input type="text" id="pessoaPix" class="form-control" placeholder="CPF, Email, Telefone ou Chave Aleatória">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pessoaDataNascimento" class="form-label">Data de Nascimento</label>
+                            <input type="date" id="pessoaDataNascimento" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pessoaEndereco" class="form-label">Endereço</label>
+                        <textarea id="pessoaEndereco" class="form-control" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pessoaObservacoes" class="form-label">Observações</label>
+                        <textarea id="pessoaObservacoes" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="Pessoas.closeModal()">Cancelar</button>
+                <button type="submit" form="pessoaForm" class="btn btn-primary">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Evento -->
+    <div id="eventoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="eventoModalTitle">Novo Evento</h2>
+                <button class="close-modal" onclick="Eventos.closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="eventoForm">
+                    <input type="hidden" id="eventoId">
+                    
+                    <div class="form-group">
+                        <label for="eventoNome" class="form-label required">Nome do Evento</label>
+                        <input type="text" id="eventoNome" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventoDescricao" class="form-label">Descrição</label>
+                        <textarea id="eventoDescricao" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventoDataInicio" class="form-label required">Data e Hora de Início</label>
+                            <input type="datetime-local" id="eventoDataInicio" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventoDataFim" class="form-label">Data e Hora de Fim</label>
+                            <input type="datetime-local" id="eventoDataFim" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventoLocal" class="form-label">Local</label>
+                            <input type="text" id="eventoLocal" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventoVagas" class="form-label">Vagas Totais</label>
+                            <input type="number" id="eventoVagas" class="form-control" min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventoStatus" class="form-label">Status</label>
+                        <select id="eventoStatus" class="form-control">
+                            <option value="planejado">Planejado</option>
+                            <option value="confirmado">Confirmado</option>
+                            <option value="em_andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="Eventos.closeModal()">Cancelar</button>
+                <button type="submit" form="eventoForm" class="btn btn-primary">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Escala -->
+    <div id="escalaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Adicionar Pessoa à Escala</h2>
+                <button class="close-modal" onclick="Escalas.closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="escalaForm">
+                    <div class="form-group">
+                        <label for="escalaPessoa" class="form-label required">Pessoa</label>
+                        <select id="escalaPessoa" class="form-control" required>
+                            <option value="">Selecione uma pessoa...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="escalaFuncao" class="form-label">Função</label>
+                        <input type="text" id="escalaFuncao" class="form-control" placeholder="Ex: Coordenador, Assistente, Recepcionista...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="escalaObservacoes" class="form-label">Observações</label>
+                        <textarea id="escalaObservacoes" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="Escalas.closeModal()">Cancelar</button>
+                <button type="submit" form="escalaForm" class="btn btn-success">Adicionar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Histórico -->
+    <div id="historicoModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 class="modal-title" id="historicoTitulo">Histórico de Eventos</h2>
+                <button class="close-modal" onclick="Pessoas.closeHistoricoModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="historicoConteudo"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pessoas.js"></script>
+    <script src="js/eventos.js"></script>
+    <script src="js/escalas.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

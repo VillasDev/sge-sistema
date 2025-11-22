@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema Gerenciador de Eventos - Login">
+    <title>Login - SGE</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="highlight">SGE:</span> Sistema Gerenciador de Eventos
+        </div>
+    </nav>
+
+    <!-- Login Container -->
+    <main class="login-container">
+        <div class="login-box fade-in">
+            <div class="login-header">
+                <h1>Bem-vindo!</h1>
+                <p class="text-muted">Entre com suas credenciais para acessar o sistema</p>
+            </div>
+
+            <!-- Alert Container -->
+            <div id="loginAlert"></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginUsername" class="form-label">Usuário</label>
+                    <input 
+                        type="text" 
+                        id="loginUsername" 
+                        class="form-control" 
+                        placeholder="Digite seu usuário"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">Senha</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        class="form-control" 
+                        placeholder="Digite sua senha"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-login" id="btnLogin">
+                    <span id="btnLoginText">Entrar</span>
+                    <span id="btnLoginLoading" class="loading hidden"></span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p class="text-muted">
+                    <small>© 2024 Sistema Gerenciador de Eventos. Todos os direitos reservados.</small>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

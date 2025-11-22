@@ -1,0 +1,184 @@
+/* ==================== LOGIN PAGE ==================== */
+.login-page {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--tertiary-color) 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-page .navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* ==================== LOGIN CONTAINER ==================== */
+.login-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+}
+
+/* ==================== LOGIN BOX ==================== */
+.login-box {
+  background: var(--white-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+/* ==================== LOGIN HEADER ==================== */
+.login-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.login-header h1 {
+  color: var(--secondary-color);
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 700;
+}
+
+.login-header p {
+  color: var(--gray-color);
+  font-size: 0.9375rem;
+  margin-bottom: 0;
+}
+
+/* ==================== LOGIN FORM ==================== */
+.login-form {
+  margin-bottom: var(--spacing-xl);
+}
+
+.login-form .form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.login-form .form-control {
+  padding: 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--light-gray);
+  transition: all var(--transition-fast);
+}
+
+.login-form .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(89, 144, 114, 0.1);
+  transform: translateY(-2px);
+}
+
+.login-form .form-control:hover {
+  border-color: var(--accent-color);
+}
+
+/* ==================== LOGIN BUTTON ==================== */
+.btn-login {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: var(--spacing-md);
+  position: relative;
+}
+
+.btn-login:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(89, 144, 114, 0.3);
+}
+
+.btn-login:active {
+  transform: translateY(-1px);
+}
+
+#btnLoginText,
+#btnLoginLoading {
+  transition: opacity var(--transition-fast);
+}
+
+.btn-login.loading #btnLoginText {
+  opacity: 0;
+}
+
+.btn-login.loading #btnLoginLoading {
+  display: inline-block;
+}
+
+#btnLoginLoading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ==================== LOGIN FOOTER ==================== */
+.login-footer {
+  text-align: center;
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--light-gray);
+}
+
+.login-footer p {
+  margin: 0;
+  color: var(--gray-color);
+}
+
+/* ==================== LOGIN ALERTS ==================== */
+#loginAlert {
+  margin-bottom: var(--spacing-lg);
+}
+
+#loginAlert:empty {
+  display: none;
+}
+
+/* ==================== ANIMAÇÕES ==================== */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.login-box.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 576px) {
+  .login-container {
+    padding: var(--spacing-md);
+  }
+  
+  .login-box {
+    padding: var(--spacing-xl);
+  }
+  
+  .login-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .btn-login {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-box {
+    padding: var(--spacing-lg);
+  }
+}
